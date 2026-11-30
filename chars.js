@@ -117,9 +117,9 @@
 
   window.Chara = {
     cast: {
-      zhiyi: { name: '知依', role: '每日一學負責人', glow: '#22E6F2', tag: '#FFE14A',
+      zhiyi: { name: '知依', role: '小知識負責人', glow: '#22E6F2', tag: '#FFE14A',
                style: 'bob', hair: '#19C5D6', skin: '#FFE3D3', eye: '#FF2E93', outfit: '#241466', trim: '#22E6F2', acc: 'visor', prop: 'book' },
-      lingzi: { name: '靈子', role: '每日三想法負責人', glow: '#FF2E93', tag: '#FF2E93',
+      lingzi: { name: '靈子', role: '每週想法負責人', glow: '#FF2E93', tag: '#FF2E93',
                 style: 'twin', hair: '#FF4FA7', hair2: '#D91F7A', skin: '#FFE3D3', eye: '#22E6F2', outfit: '#2A1860', trim: '#FFE14A', acc: 'goggles', prop: 'bulb' },
       xiaoji: { name: '小記', role: 'AI 待辦追蹤負責人', glow: '#8F80D6', tag: '#8F80D6',
                 style: 'bob', hair: '#CFE9FF', skin: '#FFE3D3', eye: '#FFE14A', outfit: '#1B1048', trim: '#CFE9FF', acc: 'headset', prop: 'clip', sleep: true },

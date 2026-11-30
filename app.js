@@ -98,8 +98,21 @@
   function ideaKey(date, idx) { return date + '#' + idx; }
 
   var dates = [];
+  var learnDates = [];
+  var ideasDates = [];
+  var view = { learnDate: null, ideasDate: null };
   var current = null;
   var cache = {};
+
+  // 找出不晚於 date 的最近一個日期（list 由新到舊）
+  function nearest(list, date) {
+    for (var i = 0; i < list.length; i++) { if (list[i] <= date) return list[i]; }
+    return null;
+  }
+  function loadDay(d) {
+    if (cache[d]) return Promise.resolve(cache[d]);
+    return getJSON('content/' + d + '.json').then(function (data) { cache[d] = data; return data; });
+  }
 
   function getJSON(path) {
     return fetch(path, { cache: 'no-cache' }).then(function (r) {
@@ -114,16 +127,30 @@
     m.hidden = false;
   }
 
+  // 排程日（週日=0）：週一、三、五、日更新小知識；週一同時更新想法
+  var RUN_DAYS = [0, 1, 3, 5];
+  function weekday(ymd) { return new Date(ymd + 'T12:00:00+08:00').getUTCDay(); }
+  function lastRunDay(ymd) {
+    var d = ymd;
+    for (var i = 0; i < 7; i++) {
+      if (RUN_DAYS.indexOf(weekday(d)) >= 0) return d;
+      d = addDays(d, -1);
+    }
+    return ymd;
+  }
+  function md(ymd) { return ymd.slice(5).replace('-', '/'); }
+
   function setLamp() {
     var now = taipeiParts();
     var latest = dates[0];
+    var expected = lastRunDay(now.ymd);
     var state, text;
-    if (latest === now.ymd) {
-      state = 'ok'; text = '今天的內容已更新';
-    } else if (latest === addDays(now.ymd, -1) && now.hour < 9) {
+    if (latest >= expected) {
+      state = 'ok'; text = '內容是最新的（' + md(latest) + '）';
+    } else if (expected === now.ymd && now.hour < 9) {
       state = 'wait'; text = '今天的內容預計早上 7 點後更新';
     } else {
-      state = 'late'; text = '最新內容是 ' + latest + '，今天的還沒產生';
+      state = 'late'; text = '最新內容是 ' + md(latest) + '，' + md(expected) + ' 的還沒產生';
     }
     $('lamp').setAttribute('data-state', state);
     $('lampText').textContent = text;
@@ -153,12 +180,12 @@
     });
   }
 
-  function renderLearn(l) {
+  function renderLearn(l, learnDate) {
     var body = [
       h('div', { class: 'card-top' }, [
         sticker('learn', 'learn'),
         h('div', { class: 'chips' }, [
-          h('span', { class: 'chip', text: '每日一學' }),
+          h('span', { class: 'chip', text: '小知識' }),
           l.category ? h('span', { class: 'chip plain', text: l.category }) : null
         ])
       ]),
@@ -171,9 +198,12 @@
     }
     if (l.note) body.push(h('p', { class: 'note', text: l.note }));
     if (l.tryIt) {
-      body.push(h('div', { class: 'try' }, [h('h4', { text: '今天試一下' }), h('p', { text: l.tryIt })]));
+      body.push(h('div', { class: 'try' }, [h('h4', { text: '馬上試一下' }), h('p', { text: l.tryIt })]));
     }
-    setCrew('crewLearn', 'zhiyi', l.category ? '今天聊「' + l.category + '」，看完試一下。' : '今天的功課送到囉。');
+    var same = learnDate === current;
+    setCrew('crewLearn', 'zhiyi', same
+      ? (l.category ? '這次聊「' + l.category + '」，看完試一下。' : '小知識送到囉。')
+      : '這則是 ' + md(learnDate) + ' 的小知識，下一則還沒到。');
     var host = $('learn');
     host.textContent = '';
     host.appendChild(h('article', { class: 'card learn' }, [h('div', { class: 'card-in' }, body)]));
@@ -209,11 +239,14 @@
       ])]));
     });
     var n = wanted.filter(function (w) { return w.date === date; }).length;
-    setCrew('crewIdeas', 'lingzi', n ? '已收進 ' + n + ' 個，繼續挑吧。' : '三個點子，有感覺的就按「想做」。');
+    var total = (ideas || []).length;
+    setCrew('crewIdeas', 'lingzi', n
+      ? '已收進 ' + n + ' 個，繼續挑吧。'
+      : '這週的 ' + total + ' 個點子（' + md(date) + ' 送來的），有感覺的就按「想做」。');
   }
 
   function renderIdeasFromCache() {
-    if (cache[current]) renderIdeas(current, cache[current].ideas);
+    if (view.ideasDate && cache[view.ideasDate]) renderIdeas(view.ideasDate, cache[view.ideasDate].ideas);
   }
 
   function toggleWanted(date, idx, it) {
@@ -273,17 +306,22 @@
     if (location.hash.slice(1) !== date) history.replaceState(null, '', '#' + date);
     $('dateLabel').textContent = longDate(date);
     renderNav();
-    var go = function (data) {
-      cache[date] = data;
-      renderLearn(data.learn);
-      renderIdeas(date, data.ideas);
+    var ld = nearest(learnDates, date);
+    var id = nearest(ideasDates, date);
+    var jobs = [ld ? loadDay(ld) : Promise.resolve(null), id ? loadDay(id) : Promise.resolve(null)];
+    Promise.all(jobs).then(function (r) {
+      if (current !== date) return;
+      view.learnDate = ld;
+      view.ideasDate = id;
+      if (r[0] && r[0].learn) renderLearn(r[0].learn, ld);
+      else { $('learn').textContent = ''; $('crewLearn').textContent = ''; }
+      if (r[1] && r[1].ideas) renderIdeas(id, r[1].ideas);
+      else { $('ideas').textContent = ''; $('crewIdeas').textContent = ''; }
       $('board').hidden = false;
       $('message').hidden = true;
-    };
-    if (cache[date]) return go(cache[date]);
-    getJSON('content/' + date + '.json').then(go).catch(function () {
+    }).catch(function () {
       $('board').hidden = true;
-      showMessage('讀不到 ' + date + ' 的內容檔（content/' + date + '.json）。請確認檔案存在，或重新整理再試一次。');
+      showMessage('讀不到 ' + date + ' 附近的內容檔（content/）。請確認檔案存在，或重新整理再試一次。');
     });
   }
 
@@ -302,6 +340,8 @@
     getJSON('content/index.json').then(function (idx) {
       dates = (idx.dates || []).slice().sort().reverse();
       if (!dates.length) throw new Error('empty');
+      learnDates = (idx.learn || idx.dates || []).slice().sort().reverse();
+      ideasDates = (idx.ideas || idx.dates || []).slice().sort().reverse();
       setLamp();
       var want = location.hash.slice(1);
       show(dates.indexOf(want) >= 0 ? want : dates[0]);
