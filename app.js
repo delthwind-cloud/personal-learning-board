@@ -127,8 +127,8 @@
     m.hidden = false;
   }
 
-  // 排程日（週日=0）：週一、三、五、日更新小知識；週一同時更新想法
-  var RUN_DAYS = [0, 1, 3, 5];
+  // 排程日（週日=0）：週一、三、五更新小知識；週一同時更新想法
+  var RUN_DAYS = [1, 3, 5];
   function weekday(ymd) { return new Date(ymd + 'T12:00:00+08:00').getUTCDay(); }
   function lastRunDay(ymd) {
     var d = ymd;
