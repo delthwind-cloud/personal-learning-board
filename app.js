@@ -181,7 +181,7 @@
   }
 
   function renderLearn(l, learnDate) {
-    var head = [
+    var body = [
       h('div', { class: 'card-top' }, [
         sticker('learn', 'learn'),
         h('div', { class: 'chips' }, [
@@ -191,17 +191,55 @@
       ]),
       h('h2', { class: 'heading', text: l.title })
     ];
+    if (l.summary) body.push(h('p', { class: 'sum', text: l.summary }));
+
     var main = (l.body || []).map(function (p) { return h('p', { text: p }); });
+    if (l.pitfalls && l.pitfalls.length) {
+      main.push(h('h4', { text: '常見的誤區' }));
+      main.push(h('ul', {}, l.pitfalls.map(function (t) { return h('li', { text: t }); })));
+    }
+
     var side = [];
+    if (l.howTo && l.howTo.length) {
+      side.push(h('h4', { text: '怎麼用，一步一步來' }));
+      side.push(h('ol', { class: 'howto' }, l.howTo.map(function (t) { return h('li', { text: t }); })));
+    }
+    var exBlock = null;
+    if (l.example) {
+      var ex = [h('h4', { text: l.example.title || '舉個例子' })];
+      if (l.example.text) ex.push(h('p', { text: l.example.text }));
+      if (l.example.rows && l.example.rows.length) {
+        var head = l.example.rows[0];
+        var rows = l.example.rows.slice(1);
+        ex.push(h('div', { class: 'tbl-wrap' }, [h('table', {}, [
+          h('thead', {}, [h('tr', {}, head.map(function (c) { return h('th', { text: String(c) }); }))]),
+          h('tbody', {}, rows.map(function (r) { return h('tr', {}, r.map(function (c) { return h('td', { text: String(c) }); })); }))
+        ])]));
+      }
+      if (l.example.after) ex.push(h('p', { text: l.example.after }));
+      exBlock = h('div', { class: 'example' }, ex);
+    }
+    body.push(h('div', { class: 'learn-cols' }, [h('div', { class: 'learn-main' }, main), h('div', { class: 'learn-side' }, side)]));
+    if (exBlock) body.push(exBlock);
+
+    var foot = [];
     if (l.useAt && l.useAt.length) {
-      side.push(h('h4', { text: '用在你的工作上' }));
-      side.push(h('ul', {}, l.useAt.map(function (t) { return h('li', { text: t }); })));
+      foot.push(h('h4', { text: '用在你的工作與生活上' }));
+      foot.push(h('div', { class: 'uses' }, l.useAt.map(function (t) {
+        var i = t.indexOf('：');
+        return h('div', { class: 'use' }, i > 0 && i < 8
+          ? [h('b', { text: t.slice(0, i) }), h('span', { text: t.slice(i + 1) })]
+          : [h('span', { text: t })]);
+      })));
     }
-    if (l.note) side.push(h('p', { class: 'note', text: l.note }));
     if (l.tryIt) {
-      side.push(h('div', { class: 'try' }, [h('h4', { text: '馬上試一下' }), h('p', { text: l.tryIt })]));
+      foot.push(h('div', { class: 'try' }, [h('h4', { text: '馬上試一下' }), h('p', { text: l.tryIt })]));
     }
-    var body = head.concat([h('div', { class: 'learn-cols' }, [h('div', { class: 'learn-main' }, main), h('div', { class: 'learn-side' }, side)])]);
+    if (l.note) foot.push(h('p', { class: 'note', text: l.note }));
+    if (l.further && l.further.length) {
+      foot.push(h('p', { class: 'note', text: '想再深入可以查：' + l.further.join('、') }));
+    }
+    if (foot.length) body.push(h('div', { class: 'learn-foot' }, foot));
     var same = learnDate === current;
     setCrew('crewLearn', 'zhiyi', same
       ? (l.category ? '這次聊「' + l.category + '」，看完試一下。' : '小知識送到囉。')
