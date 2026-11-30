@@ -20,15 +20,15 @@
   }
 
   // 手繪風小圖示（原創，內容皆為固定字串，沒有外部資料）
-  var S = 'fill="none" stroke="#23405A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"';
+  var S = 'fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"';
   var ICONS = {
-    learn: '<svg viewBox="0 0 64 64" aria-hidden="true"><path ' + S + ' fill="#FFFDF3" d="M8 40 Q20 34 32 40 Q44 34 56 40 V54 Q44 48 32 54 Q20 48 8 54Z"/><path ' + S + ' d="M32 40 V54"/><path ' + S + ' d="M32 40 V26"/><path ' + S + ' fill="#7BC47F" d="M32 28 Q22 26 20 16 Q30 16 32 28Z"/><path ' + S + ' fill="#9AD68C" d="M32 26 Q42 24 45 14 Q35 13 32 26Z"/></svg>',
-    work: '<svg viewBox="0 0 64 64" aria-hidden="true"><path ' + S + ' fill="#F3D9A4" d="M24 58 L28 28 H36 L40 58Z"/><path ' + S + ' fill="#C9503E" d="M26 28 L32 19 L38 28Z"/><path ' + S + ' fill="#8B5E3C" d="M29 58 V48 Q32 44 35 48 V58"/><g transform="translate(32 24)"><path ' + S + ' fill="#FFFDF3" d="M0 0 L-3 -19 L4 -19Z"/><path ' + S + ' fill="#FFFDF3" d="M0 0 L3 19 L-4 19Z"/><path ' + S + ' fill="#FFFDF3" d="M0 0 L19 -3 L19 4Z"/><path ' + S + ' fill="#FFFDF3" d="M0 0 L-19 3 L-19 -4Z"/><circle r="3" fill="#C9503E" stroke="#23405A" stroke-width="2"/></g></svg>',
-    life: '<svg viewBox="0 0 64 64" aria-hidden="true"><path ' + S + ' fill="none" d="M16 36 Q32 6 48 36"/><path ' + S + ' fill="#E6B66E" d="M10 36 H54 L48 57 H16Z"/><path ' + S + ' d="M22 36 L25 57 M32 36 V57 M42 36 L39 57"/><circle cx="23" cy="29" r="5" fill="#F29CB0" stroke="#23405A" stroke-width="2"/><circle cx="33" cy="24" r="5" fill="#F6D55C" stroke="#23405A" stroke-width="2"/><circle cx="43" cy="30" r="5" fill="#fff" stroke="#23405A" stroke-width="2"/></svg>',
-    seed: '<svg viewBox="0 0 64 64" aria-hidden="true"><path ' + S + ' fill="#B58B5E" d="M8 54 Q32 34 56 54Z"/><ellipse ' + S + ' fill="#E0BE76" cx="32" cy="45" rx="4.5" ry="6"/><path ' + S + ' d="M44 22 h8 l-8 8 h8"/><path ' + S + ' d="M30 14 h6 l-6 6 h6"/></svg>',
-    sun: '<svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="6" fill="#F6C945" stroke="#23405A" stroke-width="1.8"/><path stroke="#23405A" stroke-width="1.8" stroke-linecap="round" d="M14 2.5v3M14 22.5v3M2.5 14h3M22.5 14h3M5.9 5.9l2.1 2.1M20 20l2.1 2.1M5.9 22.1L8 20M20 8l2.1-2.1"/></svg>',
-    cloud: '<svg viewBox="0 0 28 28" aria-hidden="true"><path fill="#fff" stroke="#23405A" stroke-width="1.8" stroke-linejoin="round" d="M8 21 Q3 21 3 16.5 Q3 12.5 7.5 12 Q9 6.5 15 7 Q20 7.5 20.5 12 Q25 12.5 25 16.5 Q25 21 20 21Z"/></svg>',
-    rain: '<svg viewBox="0 0 28 28" aria-hidden="true"><path fill="#E4EEF5" stroke="#23405A" stroke-width="1.8" stroke-linejoin="round" d="M8 17 Q3 17 3 12.5 Q3 8.5 7.5 8 Q9 3 15 3.5 Q20 4 20.5 8 Q25 8.5 25 12.5 Q25 17 20 17Z"/><path stroke="#1F5B86" stroke-width="1.8" stroke-linecap="round" d="M9 20.5l-1 3M14 20.5l-1 3M19 20.5l-1 3"/></svg>'
+    learn: '<svg viewBox="0 0 64 64" aria-hidden="true"><g ' + S + ' stroke="#FFE14A"><path d="M22 10v6M32 10v6M42 10v6M22 48v6M32 48v6M42 48v6M10 22h6M10 32h6M10 42h6M48 22h6M48 32h6M48 42h6"/><rect x="16" y="16" width="32" height="32" rx="5" fill="#2B1A6B"/></g><path fill="#FFE14A" d="M32 22 L35 29 L42 32 L35 35 L32 42 L29 35 L22 32 L29 29Z"/></svg>',
+    work: '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="18" fill="none" stroke="#22E6F2" stroke-width="8" stroke-dasharray="7.1 7.1"/><circle cx="32" cy="32" r="14" fill="#2B1A6B" stroke="#22E6F2" stroke-width="2.4"/><circle cx="32" cy="32" r="5.5" fill="none" stroke="#FF2E93" stroke-width="2.4"/></svg>',
+    life: '<svg viewBox="0 0 64 64" aria-hidden="true"><g ' + S + '><path stroke="#22E6F2" d="M24 18c-3-3 3-5 0-9M33 18c-3-3 3-5 0-9M42 18c-3-3 3-5 0-9"/><path stroke="#FFE14A" d="M14 34c4-4 8 4 12 0s8 4 12 0 8 4 12 0"/><path stroke="#FF2E93" fill="#2B1A6B" d="M10 36H54Q52 55 32 57Q12 55 10 36Z"/><path stroke="#EDE8FF" d="M38 30 L54 8M44 31 L58 12"/></g></svg>',
+    seed: '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="16" y="16" width="32" height="32" rx="5" fill="none" stroke="#8F80D6" stroke-width="2.4" stroke-dasharray="5 5"/><circle cx="25" cy="32" r="2.6" fill="#8F80D6"/><circle cx="32" cy="32" r="2.6" fill="#8F80D6"/><circle cx="39" cy="32" r="2.6" fill="#8F80D6"/></svg>',
+    sig3: '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="#22E6F2"><rect x="3" y="14" width="4" height="7"/><rect x="10" y="9" width="4" height="12"/><rect x="17" y="3" width="4" height="18"/></g></svg>',
+    sig2: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="14" width="4" height="7" fill="#FFE14A"/><rect x="10" y="9" width="4" height="12" fill="#FFE14A"/><rect x="17" y="3" width="4" height="18" fill="none" stroke="#FFE14A" stroke-width="1.6"/></svg>',
+    sig1: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="14" width="4" height="7" fill="#FF2E93"/><rect x="10" y="9" width="4" height="12" fill="none" stroke="#FF2E93" stroke-width="1.6"/><rect x="17" y="3" width="4" height="18" fill="none" stroke="#FF2E93" stroke-width="1.6"/></svg>'
   };
 
   function icon(key) {
@@ -39,6 +39,24 @@
 
   function sticker(key, cls) {
     return h('span', { class: 'sticker ' + cls, 'aria-hidden': 'true' }, [icon(key)]);
+  }
+
+  // 負責人：原創 Q 版角色（chars.js）＋對話框
+  function crewNode(key, text, title) {
+    var c = window.Chara.cast[key];
+    var wrap = document.createElement('span');
+    wrap.innerHTML = window.Chara.draw(key);
+    var txt = [];
+    if (title) txt.push(h('h3', { text: title }));
+    txt.push(h('div', { class: 'who' }, [h('span', { class: 'nametag', text: c.name }), h('span', { class: 'role', text: c.role })]));
+    txt.push(h('p', { class: 'bubble', text: text }));
+    return h('div', { class: 'crew', style: '--glow:' + c.glow + ';--tag:' + c.tag }, [wrap.firstChild, h('div', { class: 'crew-txt' }, txt)]);
+  }
+
+  function setCrew(hostId, key, text) {
+    var host = $(hostId);
+    host.textContent = '';
+    host.appendChild(crewNode(key, text));
   }
 
   var SCOPE = { '公事': { icon: 'work', cls: 'work' }, '私事': { icon: 'life', cls: 'life' } };
@@ -111,7 +129,7 @@
     $('lampText').textContent = text;
     var li = $('lampIcon');
     li.textContent = '';
-    li.appendChild(icon(state === 'ok' ? 'sun' : state === 'wait' ? 'cloud' : 'rain'));
+    li.appendChild(icon(state === 'ok' ? 'sig3' : state === 'wait' ? 'sig2' : 'sig1'));
   }
 
   function renderNav() {
@@ -128,13 +146,10 @@
     var host = $('slots');
     host.textContent = '';
     [
-      { name: '第三個看板', text: '想到一半忘記了，內容待補。想起來時直接告訴 Claude。' },
-      { name: 'AI 待辦追蹤', text: '每天整理前一天用 AI 後還沒做完的事，每週再彙整一次，之後串到部門工作事項登記。' }
+      { key: 'xiaoji', title: 'AI 待辦追蹤', say: '我負責整理前一天用 AI 沒做完的事。現在還在準備中。' },
+      { key: 'weiyang', title: '第三個看板', say: '第三個看板還沒想起來…想到了再叫醒我。' }
     ].forEach(function (s) {
-      host.appendChild(h('article', { class: 'slot' }, [
-        sticker('seed', 'seed'),
-        h('div', {}, [h('h3', { text: s.name }), h('p', { text: s.text })])
-      ]));
+      host.appendChild(h('article', { class: 'slot' }, [crewNode(s.key, s.say, s.title)]));
     });
   }
 
@@ -158,9 +173,10 @@
     if (l.tryIt) {
       body.push(h('div', { class: 'try' }, [h('h4', { text: '今天試一下' }), h('p', { text: l.tryIt })]));
     }
+    setCrew('crewLearn', 'zhiyi', l.category ? '今天聊「' + l.category + '」，看完試一下。' : '今天的功課送到囉。');
     var host = $('learn');
     host.textContent = '';
-    host.appendChild(h('article', { class: 'card' }, body));
+    host.appendChild(h('article', { class: 'card learn' }, [h('div', { class: 'card-in' }, body)]));
   }
 
   function renderIdeas(date, ideas) {
@@ -173,7 +189,7 @@
       var btn = h('button', { type: 'button', class: 'want', 'aria-pressed': on ? 'true' : 'false', text: on ? '已加入想做' : '想做' });
       btn.addEventListener('click', function () { toggleWanted(date, idx, it); });
       var sc = SCOPE[it.scope] || SCOPE['公事'];
-      host.appendChild(h('article', { class: 'card idea' }, [
+      host.appendChild(h('article', { class: 'card idea ' + sc.cls }, [h('div', { class: 'card-in' }, [
         h('div', { class: 'card-top' }, [
           sticker(sc.icon, sc.cls),
           h('div', { class: 'chips' }, [
@@ -190,8 +206,10 @@
           h('span', { class: 'effort', text: it.effort ? '預估 ' + it.effort : '' }),
           btn
         ])
-      ]));
+      ])]));
     });
+    var n = wanted.filter(function (w) { return w.date === date; }).length;
+    setCrew('crewIdeas', 'lingzi', n ? '已收進 ' + n + ' 個，繼續挑吧。' : '三個點子，有感覺的就按「想做」。');
   }
 
   function renderIdeasFromCache() {
@@ -290,7 +308,7 @@
     }).catch(function () {
       $('lamp').setAttribute('data-state', 'error');
       $('lampText').textContent = '讀不到內容';
-      $('lampIcon').appendChild(icon('rain'));
+      $('lampIcon').appendChild(icon('sig1'));
       showMessage('讀不到內容清單（content/index.json）。請確認檔案存在，或重新整理再試一次。');
     });
   }
