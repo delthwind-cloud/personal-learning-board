@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>學習看板</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <svg class="sky" viewBox="0 0 1200 320" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="skyg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6FB7E6"/><stop offset=".7" stop-color="#C9E6F7"/><stop offset="1" stop-color="#E6F4F8"/>
+    </linearGradient>
+    <g id="cloud">
+      <ellipse cx="0" cy="16" rx="72" ry="13" fill="#C7DDEE"/>
+      <ellipse cx="0" cy="12" rx="68" ry="12" fill="#fff"/>
+      <circle cx="-36" cy="4" r="22" fill="#fff"/><circle cx="-6" cy="-12" r="30" fill="#fff"/>
+      <circle cx="30" cy="-3" r="26" fill="#fff"/><circle cx="54" cy="7" r="16" fill="#fff"/>
+    </g>
+  </defs>
+  <rect width="1200" height="320" fill="url(#skyg)"/>
+  <g class="drift d1"><use href="#cloud" transform="translate(250 82) scale(1.15)"/></g>
+  <g class="drift d2"><use href="#cloud" transform="translate(700 58) scale(.85)"/></g>
+  <g class="drift d3"><use href="#cloud" transform="translate(1010 104) scale(1.7)"/></g>
+  <g class="drift d4"><use href="#cloud" transform="translate(520 126) scale(.6)"/></g>
+  <g fill="none" stroke="#23405A" stroke-width="2" stroke-linecap="round">
+    <path d="M360 70 q6 -7 12 0 q6 -7 12 0"/><path d="M396 52 q5 -6 10 0 q5 -6 10 0"/><path d="M330 46 q4 -5 8 0 q4 -5 8 0"/>
+  </g>
+  <path d="M0 214 Q150 164 330 202 T650 192 T960 182 T1200 198 V320 H0Z" fill="#A5D48C"/>
+  <!-- 小屋 -->
+  <g stroke="#23405A" stroke-width="2.2" stroke-linejoin="round">
+    <rect x="918" y="168" width="48" height="32" fill="#F6E8C9"/>
+    <path d="M910 171 L942 144 L974 171Z" fill="#C9503E"/>
+    <rect x="952" y="148" width="9" height="18" fill="#E8DCC0"/>
+    <rect x="932" y="182" width="12" height="18" rx="2" fill="#8B5E3C"/>
+    <rect x="949" y="178" width="11" height="10" fill="#BFE0F2"/>
+  </g>
+  <g fill="#fff" opacity=".85"><circle cx="958" cy="140" r="5"/><circle cx="966" cy="130" r="6.5"/><circle cx="976" cy="119" r="8"/></g>
+  <!-- 樹 -->
+  <g stroke="#23405A" stroke-width="2"><rect x="868" y="184" width="6" height="18" fill="#8B5E3C"/><rect x="1010" y="188" width="6" height="16" fill="#8B5E3C"/></g>
+  <circle cx="871" cy="174" r="16" fill="#4E9F5C" stroke="#23405A" stroke-width="2"/>
+  <circle cx="1013" cy="177" r="14" fill="#5BAE66" stroke="#23405A" stroke-width="2"/>
+  <path d="M0 252 Q210 206 430 246 T820 236 T1200 244 V320 H0Z" fill="#7DBE70"/>
+  <!-- 風車 -->
+  <g stroke="#23405A" stroke-width="2.2" stroke-linejoin="round">
+    <path d="M718 250 L724 206 H736 L742 250Z" fill="#F3D9A4"/>
+    <path d="M721 206 L730 192 L739 206Z" fill="#C9503E"/>
+    <g transform="translate(730 200)"><g class="blades">
+      <path d="M0 0 L-3 -34 L5 -34Z" fill="#FFFDF3"/>
+      <path d="M0 0 L3 34 L-5 34Z" fill="#FFFDF3"/>
+      <path d="M0 0 L34 -3 L34 5Z" fill="#FFFDF3"/>
+      <path d="M0 0 L-34 3 L-34 -5Z" fill="#FFFDF3"/>
+    </g><circle r="4" fill="#C9503E"/></g>
+  </g>
+  <path d="M600 320 Q650 286 710 270 T880 238" fill="none" stroke="#EBDDB0" stroke-width="9" stroke-linecap="round"/>
+  <path d="M0 292 Q260 254 560 288 T1200 276 V320 H0Z" fill="#4FA06A"/>
+  <g>
+    <circle cx="120" cy="296" r="3" fill="#fff"/><circle cx="148" cy="302" r="3" fill="#F6D55C"/><circle cx="96" cy="306" r="3" fill="#F29CB0"/>
+    <circle cx="330" cy="292" r="3" fill="#F6D55C"/><circle cx="352" cy="300" r="3" fill="#fff"/><circle cx="420" cy="296" r="3" fill="#F29CB0"/>
+    <circle cx="880" cy="296" r="3" fill="#fff"/><circle cx="910" cy="304" r="3" fill="#F6D55C"/><circle cx="1080" cy="294" r="3" fill="#F29CB0"/><circle cx="1110" cy="302" r="3" fill="#fff"/>
+  </g>
+</svg>
+  <div class="hero-in">
+    <h1>學習看板</h1>
+    <p class="sub" id="dateLabel" aria-live="polite"></p>
+    <p class="lamp" id="lamp" role="status"><span class="lamp-icon" id="lampIcon" aria-hidden="true"></span><span id="lampText">載入中</span></p>
+  </div>
+</header>
+
+<nav class="daybar" aria-label="切換日期">
+  <div class="in">
+    <button type="button" id="prevBtn">前一天</button>
+    <label class="pick">
+      <span class="visually-hidden">選擇日期</span>
+      <select id="dateSelect"></select>
+    </label>
+    <button type="button" id="nextBtn">後一天</button>
+  </div>
+</nav>
+
+<main>
+  <div id="message" class="message" hidden></div>
+
+  <div class="board" id="board" hidden>
+    <section class="lane" aria-labelledby="learnHead">
+      <h2 id="learnHead" class="visually-hidden">每日一學</h2>
+      <div id="learn"></div>
+    </section>
+    <section class="lane" aria-labelledby="ideasHead">
+      <h2 id="ideasHead" class="visually-hidden">每日三想法</h2>
+      <div id="ideas" class="ideas"></div>
+    </section>
+  </div>
+
+  <section class="reserved" aria-labelledby="reservedHead">
+    <h2 id="reservedHead">還沒發芽的看板</h2>
+    <div class="reserved-grid" id="slots"></div>
+  </section>
+
+  <section class="tray" aria-labelledby="trayHead">
+    <div class="tray-head">
+      <h2 id="trayHead">想做清單 <span id="trayCount" class="count">0</span></h2>
+      <button type="button" id="copyBtn" class="btn-quiet">複製成清單文字</button>
+    </div>
+    <ul id="trayList" class="tray-list"></ul>
+    <p id="trayHint" class="hint">在想法卡片按「想做」，會收進這裡。複製後可以貼到想法清單。</p>
+  </section>
+</main>
+
+<footer>內容由排程自動產生，時間為台北時間。想做清單只存在你這台裝置的瀏覽器裡。</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
