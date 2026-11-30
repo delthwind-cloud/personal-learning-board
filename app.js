@@ -181,7 +181,7 @@
   }
 
   function renderLearn(l, learnDate) {
-    var body = [
+    var head = [
       h('div', { class: 'card-top' }, [
         sticker('learn', 'learn'),
         h('div', { class: 'chips' }, [
@@ -191,15 +191,17 @@
       ]),
       h('h2', { class: 'heading', text: l.title })
     ];
-    (l.body || []).forEach(function (p) { body.push(h('p', { text: p })); });
+    var main = (l.body || []).map(function (p) { return h('p', { text: p }); });
+    var side = [];
     if (l.useAt && l.useAt.length) {
-      body.push(h('h4', { text: '用在你的工作上' }));
-      body.push(h('ul', {}, l.useAt.map(function (t) { return h('li', { text: t }); })));
+      side.push(h('h4', { text: '用在你的工作上' }));
+      side.push(h('ul', {}, l.useAt.map(function (t) { return h('li', { text: t }); })));
     }
-    if (l.note) body.push(h('p', { class: 'note', text: l.note }));
+    if (l.note) side.push(h('p', { class: 'note', text: l.note }));
     if (l.tryIt) {
-      body.push(h('div', { class: 'try' }, [h('h4', { text: '馬上試一下' }), h('p', { text: l.tryIt })]));
+      side.push(h('div', { class: 'try' }, [h('h4', { text: '馬上試一下' }), h('p', { text: l.tryIt })]));
     }
+    var body = head.concat([h('div', { class: 'learn-cols' }, [h('div', { class: 'learn-main' }, main), h('div', { class: 'learn-side' }, side)])]);
     var same = learnDate === current;
     setCrew('crewLearn', 'zhiyi', same
       ? (l.category ? '這次聊「' + l.category + '」，看完試一下。' : '小知識送到囉。')

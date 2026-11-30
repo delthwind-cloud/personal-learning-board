@@ -185,3 +185,22 @@ footer{max-width:1100px;margin:0 auto;padding:8px 20px 32px;color:var(--muted);f
 @media (max-width:640px){
   .to-tray{display:none}
 }
+
+/* 由上往下一區一區：小知識在上，想法在下 */
+.board{display:block}
+.lane+.lane{margin-top:44px}
+.learn-main p:last-child{margin-bottom:0}
+@media (min-width:900px){
+  #learn .heading{max-width:none;font-size:1.9rem}
+  .learn-cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:start}
+  .learn-side{padding-left:32px;border-left:1.5px dashed var(--line)}
+  .learn-side h4:first-child{margin-top:0}
+  .card p,.card ul{max-width:none}
+}
+@media (min-width:700px){
+  .ideas{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 24px}
+  .ideas .group{grid-column:1/-1}
+}
+@media (min-width:1100px){
+  .ideas{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
