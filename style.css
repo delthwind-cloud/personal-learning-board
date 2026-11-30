@@ -156,3 +156,32 @@ footer{max-width:1100px;margin:0 auto;padding:8px 20px 32px;color:var(--muted);f
   .slot .chara{width:80px}
   .bubble{font-size:.93rem}
 }
+
+/* 電腦版：加寬、想法分組兩欄 */
+.group{display:flex;align-items:center;gap:12px;margin:4px 0 -6px;font-size:1.1rem;font-weight:900;color:var(--cyan)}
+.group.life{color:var(--mag)}
+.group::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,currentColor,transparent);opacity:.6}
+.to-tray{margin-left:auto}
+.to-tray .count{margin-left:8px}
+@media (min-width:1100px){
+  .hero-in,.daybar .in,main,footer{max-width:1360px}
+  .board{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:34px}
+  .ideas{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 24px}
+  .ideas .group{grid-column:1/-1}
+  .ideas .group:first-child{margin-top:0}
+  .idea .card-in{padding:18px 20px 22px}
+  .idea .sticker{width:56px;height:56px}
+  .idea .sticker svg{width:42px;height:42px}
+  .idea .heading{font-size:1.2rem;line-height:1.45}
+  .idea dd{font-size:.98rem;line-height:1.75}
+}
+
+/* 同一排的卡片等高，底部按鈕對齊 */
+.ideas .card{display:flex}
+.ideas .card .card-in{flex:1;display:flex;flex-direction:column}
+.ideas .idea-foot{margin-top:auto;padding-top:8px}
+
+.daybar button,.daybar select{white-space:nowrap}
+@media (max-width:640px){
+  .to-tray{display:none}
+}

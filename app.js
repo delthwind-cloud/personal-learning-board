@@ -213,13 +213,13 @@
     var wanted = loadWanted();
     var host = $('ideas');
     host.textContent = '';
-    (ideas || []).forEach(function (it, idx) {
+    function card(it, idx) {
       var key = ideaKey(date, idx);
       var on = wanted.some(function (w) { return w.key === key; });
       var btn = h('button', { type: 'button', class: 'want', 'aria-pressed': on ? 'true' : 'false', text: on ? '已加入想做' : '想做' });
       btn.addEventListener('click', function () { toggleWanted(date, idx, it); });
       var sc = SCOPE[it.scope] || SCOPE['公事'];
-      host.appendChild(h('article', { class: 'card idea ' + sc.cls }, [h('div', { class: 'card-in' }, [
+      return h('article', { class: 'card idea ' + sc.cls }, [h('div', { class: 'card-in' }, [
         h('div', { class: 'card-top' }, [
           sticker(sc.icon, sc.cls),
           h('div', { class: 'chips' }, [
@@ -236,7 +236,18 @@
           h('span', { class: 'effort', text: it.effort ? '預估 ' + it.effort : '' }),
           btn
         ])
-      ])]));
+      ])]);
+    }
+    var groups = [['公事', 'work'], ['私事', 'life']];
+    groups.forEach(function (g) {
+      var items = [];
+      (ideas || []).forEach(function (it, idx) {
+        var sc = SCOPE[it.scope] ? it.scope : '公事';
+        if (sc === g[0]) items.push({ it: it, idx: idx });
+      });
+      if (!items.length) return;
+      host.appendChild(h('h3', { class: 'group ' + g[1], text: g[0] + '　' + items.length + ' 個' }));
+      items.forEach(function (x) { host.appendChild(card(x.it, x.idx)); });
     });
     var n = wanted.filter(function (w) { return w.date === date; }).length;
     var total = (ideas || []).length;
@@ -264,6 +275,7 @@
   function renderTray() {
     var list = loadWanted();
     $('trayCount').textContent = String(list.length);
+    $('trayCountTop').textContent = String(list.length);
     var ul = $('trayList');
     ul.textContent = '';
     list.forEach(function (w) {
@@ -330,6 +342,7 @@
     $('nextBtn').addEventListener('click', function () { var i = dates.indexOf(current); if (i > 0) show(dates[i - 1]); });
     $('dateSelect').addEventListener('change', function (e) { show(e.target.value); });
     $('copyBtn').addEventListener('click', copyTray);
+    $('toTray').addEventListener('click', function () { $('trayHead').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
     window.addEventListener('hashchange', function () {
       var d = location.hash.slice(1);
       if (dates.indexOf(d) >= 0 && d !== current) show(d);
