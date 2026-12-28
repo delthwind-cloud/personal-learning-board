@@ -123,8 +123,8 @@
                 style: 'twin', hair: '#FF4FA7', hair2: '#D91F7A', skin: '#FFE3D3', eye: '#22E6F2', outfit: '#2A1860', trim: '#FFE14A', acc: 'goggles', prop: 'bulb' },
       xiaoji: { name: '小記', role: 'AI 待辦追蹤負責人', glow: '#8F80D6', tag: '#8F80D6',
                 style: 'bob', hair: '#CFE9FF', skin: '#FFE3D3', eye: '#FFE14A', outfit: '#1B1048', trim: '#CFE9FF', acc: 'headset', prop: 'clip', sleep: true },
-      weiyang: { name: '未央', role: '第三個看板負責人', glow: '#8F80D6', tag: '#8F80D6',
-                 style: 'hood', hood: '#3A2A80', hair: '#9A8CE0', skin: '#FFE3D3', eye: '#22E6F2', outfit: '#2B1A6B', trim: '#8F80D6', acc: '', prop: '', sleep: true }
+      weiyang: { name: '未央', role: 'AI 週報負責人', glow: '#8F80D6', tag: '#8F80D6',
+                 style: 'hood', hood: '#3A2A80', hair: '#9A8CE0', skin: '#FFE3D3', eye: '#22E6F2', outfit: '#2B1A6B', trim: '#8F80D6', acc: '', prop: 'bulb' }
     },
     draw: function (key) { return draw(window.Chara.cast[key]); }
   };

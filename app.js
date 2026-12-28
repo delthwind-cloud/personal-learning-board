@@ -100,7 +100,8 @@
   var dates = [];
   var learnDates = [];
   var ideasDates = [];
-  var view = { learnDate: null, ideasDate: null };
+  var aiDates = [];
+  var view = { learnDate: null, ideasDate: null, aiDate: null };
   var current = null;
   var cache = {};
 
@@ -173,8 +174,7 @@
     var host = $('slots');
     host.textContent = '';
     [
-      { key: 'xiaoji', title: 'AI 待辦追蹤', say: '我負責整理前一天用 AI 沒做完的事。現在還在準備中。' },
-      { key: 'weiyang', title: '第三個看板', say: '第三個看板還沒想起來…想到了再叫醒我。' }
+      { key: 'xiaoji', title: 'AI 待辦追蹤', say: '我負責整理前一天用 AI 沒做完的事。現在還在準備中。' }
     ].forEach(function (s) {
       host.appendChild(h('article', { class: 'slot' }, [crewNode(s.key, s.say, s.title)]));
     });
@@ -296,6 +296,95 @@
       : '這週的 ' + total + ' 個點子（' + md(date) + ' 送來的），有感覺的就按「想做」。');
   }
 
+
+  // ---- AI 週報：每週一則新聞＋一則撇步（content/ai/YYYY-MM-DD.json） ----
+  function safeUrl(u) {
+    try {
+      var x = new URL(String(u));
+      return (x.protocol === 'https:' || x.protocol === 'http:') ? x.href : null;
+    } catch (e) { return null; }
+  }
+  function loadAi(d) {
+    var k = 'ai:' + d;
+    if (cache[k]) return Promise.resolve(cache[k]);
+    return getJSON('content/ai/' + d + '.json').then(function (data) { cache[k] = data; return data; });
+  }
+  function copyText(text, btn, label) {
+    var done = function () { btn.textContent = '已複製'; setTimeout(function () { btn.textContent = label; }, 1800); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { window.prompt('請手動複製：', text); });
+    } else {
+      window.prompt('請手動複製：', text);
+    }
+  }
+  function linkBtn(url, label) {
+    var u = safeUrl(url);
+    if (!u) return null;
+    return h('a', { class: 'out', href: u, target: '_blank', rel: 'noopener noreferrer', text: label + ' ↗' });
+  }
+  function copyBtn(text) {
+    if (!text) return null;
+    var label = '複製 LINE 貼文';
+    var b = h('button', { type: 'button', class: 'want', text: label });
+    b.addEventListener('click', function () { copyText(text, b, label); });
+    return b;
+  }
+  var TIP_KIND = { '影片': '看影片', '部落格': '看文章', '官方文件': '看文件' };
+  function renderAi(date, a) {
+    var host = $('ai');
+    host.textContent = '';
+    var cards = [];
+    var n = a.news;
+    if (n) {
+      var nb = [
+        h('div', { class: 'card-top' }, [
+          sticker('learn', 'news'),
+          h('div', { class: 'chips' }, [
+            h('span', { class: 'chip work', text: 'AI 新聞' }),
+            n.source ? h('span', { class: 'chip plain', text: n.source }) : null
+          ])
+        ]),
+        h('h3', { class: 'heading', text: n.title })
+      ];
+      if (n.sourceDate) nb.push(h('p', { class: 'note', text: '發佈日期：' + n.sourceDate }));
+      if (n.summary) nb.push(h('p', { text: n.summary }));
+      if (n.whyItMatters) { nb.push(h('h4', { text: '為什麼值得知道' })); nb.push(h('p', { text: n.whyItMatters })); }
+      nb.push(h('div', { class: 'idea-foot' }, [linkBtn(n.url, '閱讀原文'), copyBtn(n.lineText)]));
+      cards.push(h('article', { class: 'card ai-card news' }, [h('div', { class: 'card-in' }, nb)]));
+    }
+    var t = a.tip;
+    if (t) {
+      var tb = [
+        h('div', { class: 'card-top' }, [
+          sticker('work', 'tip'),
+          h('div', { class: 'chips' }, [
+            h('span', { class: 'chip', text: '撇步・小秘訣' }),
+            t.kind ? h('span', { class: 'chip plain', text: t.kind }) : null,
+            t.source ? h('span', { class: 'chip plain', text: t.source }) : null
+          ])
+        ]),
+        h('h3', { class: 'heading', text: t.title })
+      ];
+      if (t.summary) tb.push(h('p', { text: t.summary }));
+      if (t.steps && t.steps.length) {
+        tb.push(h('h4', { text: '照著做' }));
+        tb.push(h('ol', { class: 'howto' }, t.steps.map(function (x) { return h('li', { text: x }); })));
+      }
+      if (t.tryIt) tb.push(h('div', { class: 'try' }, [h('h4', { text: '馬上試一下' }), h('p', { text: t.tryIt })]));
+      var links = [linkBtn(t.url, TIP_KIND[t.kind] || '前往連結')];
+      (t.moreLinks || []).forEach(function (m) { links.push(linkBtn(m.url, m.label || '延伸閱讀')); });
+      links.push(copyBtn(t.lineText));
+      tb.push(h('div', { class: 'idea-foot' }, links));
+      cards.push(h('article', { class: 'card ai-card tip' }, [h('div', { class: 'card-in' }, tb)]));
+    }
+    cards.forEach(function (c) { host.appendChild(c); });
+    setCrew('crewAi', 'weiyang', '這是 ' + md(date) + ' 的 AI 週報：一則新聞、一則撇步，連結都在卡片上。');
+  }
+  function renderAiEmpty() {
+    $('ai').textContent = '';
+    setCrew('crewAi', 'weiyang', 'AI 週報每週一送來：一則 AI 新聞、一則撇步或小秘訣，都附連結。第一則還沒到，再等等。');
+  }
+
   function renderIdeasFromCache() {
     if (view.ideasDate && cache[view.ideasDate]) renderIdeas(view.ideasDate, cache[view.ideasDate].ideas);
   }
@@ -360,11 +449,15 @@
     renderNav();
     var ld = nearest(learnDates, date);
     var id = nearest(ideasDates, date);
-    var jobs = [ld ? loadDay(ld) : Promise.resolve(null), id ? loadDay(id) : Promise.resolve(null)];
+    var ad = nearest(aiDates, date);
+    var jobs = [ld ? loadDay(ld) : Promise.resolve(null), id ? loadDay(id) : Promise.resolve(null),
+      ad ? loadAi(ad).catch(function () { return null; }) : Promise.resolve(null)];
     Promise.all(jobs).then(function (r) {
       if (current !== date) return;
       view.learnDate = ld;
       view.ideasDate = id;
+      view.aiDate = ad;
+      if (r[2] && (r[2].news || r[2].tip)) renderAi(ad, r[2]); else renderAiEmpty();
       if (r[0] && r[0].learn) renderLearn(r[0].learn, ld);
       else { $('learn').textContent = ''; $('crewLearn').textContent = ''; }
       if (r[1] && r[1].ideas) renderIdeas(id, r[1].ideas);
@@ -390,7 +483,9 @@
     renderSlots();
     renderTray();
 
-    getJSON('content/index.json').then(function (idx) {
+    getJSON('content/ai/index.json').then(function (x) {
+      aiDates = (x.dates || []).slice().sort().reverse();
+    }, function () { aiDates = []; }).then(function () { return getJSON('content/index.json'); }).then(function (idx) {
       dates = (idx.dates || []).slice().sort().reverse();
       if (!dates.length) throw new Error('empty');
       learnDates = (idx.learn || idx.dates || []).slice().sort().reverse();
